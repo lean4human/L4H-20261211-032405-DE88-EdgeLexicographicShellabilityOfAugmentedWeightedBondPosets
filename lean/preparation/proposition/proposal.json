@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite graph $G$ and every $r\\in\\mathbb{Z}_{>0}\\cup\\{\\infty\\}$, is the augmented weighted bond poset $\\widehat{\\Pi_G^r}=\\Pi_G^r\\cup\\{\\hat{1}\\}$ EL-shellable?",
+      "id": "graphs-and-colors",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (r : Option ℕ),\n    (∀ m : ℕ, r = some m → 0 < m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $r$, a weak $r$-composition of $m$ is a tuple of nonnegative integers with $r$ coordinates and sum $m$. When $r=\\infty$, it is a sequence of nonnegative integers indexed by the positive integers with finite support and sum $m$. Write $\\mathrm{WComp}_{m,r}$ for the set of such compositions.",
+      "id": "weak-compositions",
+      "lean_fragment": "    let WeightedPartition := {p : Finset (Finset (Fin n)) ×\n        (Finset (Fin n) → (ℕ →₀ ℕ)) //\n      (∀ v : Fin n, ∃! B : Finset (Fin n), B ∈ p.1 ∧ v ∈ B) ∧\n      (∀ B ∈ p.1,\n        B.Nonempty ∧ (G.induce (↑B : Set (Fin n))).Connected ∧\n        (p.2 B).sum (fun (_ : ℕ) (count : ℕ) => count) = B.card - 1 ∧\n        (∀ m : ℕ, r = some m → ∀ i : ℕ, m ≤ i → p.2 B i = 0)) ∧\n      (∀ B : Finset (Fin n), B ∉ p.1 → p.2 B = 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element of $\\Pi_G^r$ is a weighted partition $\\{B_1^{\\nu_1},\\ldots,B_k^{\\nu_k}\\}$ of $V$. The blocks form a partition into nonempty subsets, each induced subgraph $G[B_i]$ is connected, and $\\nu_i\\in\\mathrm{WComp}_{|B_i|-1,r}$.",
+      "id": "connected-weighted-partitions",
+      "lean_fragment": "    let WeightedPartition := {p : Finset (Finset (Fin n)) ×\n        (Finset (Fin n) → (ℕ →₀ ℕ)) //\n      (∀ v : Fin n, ∃! B : Finset (Fin n), B ∈ p.1 ∧ v ∈ B) ∧\n      (∀ B ∈ p.1,\n        B.Nonempty ∧ (G.induce (↑B : Set (Fin n))).Connected ∧\n        (p.2 B).sum (fun (_ : ℕ) (count : ℕ) => count) = B.card - 1 ∧\n        (∀ m : ℕ, r = some m → ∀ i : ℕ, m ≤ i → p.2 B i = 0)) ∧\n      (∀ B : Finset (Fin n), B ∉ p.1 → p.2 B = 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two such elements $p=\\{A_j^{\\mu_j}\\}_j$ and $q=\\{B_i^{\\nu_i}\\}_i$, put $p\\le q$ if the underlying partition of $p$ refines that of $q$ and, for every upper block $B_i$ and every color coordinate $s$,\n$$\n\\nu_i(s)\\ge \\sum_{j:A_j\\subseteq B_i}\\mu_j(s).\n$$",
+      "id": "weighted-refinement",
+      "lean_fragment": "      | some p, some q =>\n        (∀ A ∈ p.val.1, ∃ B ∈ q.val.1, A ⊆ B) ∧\n        (∀ B ∈ q.val.1, ∀ i : ℕ,\n          Finset.sum (p.val.1.filter (fun A => A ⊆ B))\n            (fun A => p.val.2 A i) ≤ q.val.2 B i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Adjoin a fresh greatest element $\\hat{1}$ above every weighted partition. The singleton partition with all weights zero is the bottom element. All maximal chains of the augmented poset are finite even for infinitely many colors. The EL condition uses the strict order on the label poset and applies to intervals with upper endpoint $\\hat{1}$ as well.",
+      "id": "adjoined-top",
+      "lean_fragment": "    let P := Option WeightedPartition\n    let leP : P → P → Prop := fun p q =>\n      match p, q with\n      | _, none => True\n      | none, some _ => False\n      | some p, some q =>\n        (∀ A ∈ p.val.1, ∃ B ∈ q.val.1, A ⊆ B) ∧\n        (∀ B ∈ q.val.1, ∀ i : ℕ,\n          Finset.sum (p.val.1.filter (fun A => A ⊆ B))\n            (fun A => p.val.2 A i) ≤ q.val.2 B i)\n    let ltP : P → P → Prop := fun p q => leP p q ∧ p ≠ q\n    let cover : P → P → Prop := fun p q =>\n      ltP p q ∧ ¬ (∃ z : P, ltP p z ∧ ltP z q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does there always exist one edge labeling $\\lambda:E(\\widehat{\\Pi_G^r})\\to\\Lambda$ into a partially ordered set $\\Lambda$, where $E(\\widehat{\\Pi_G^r})$ consists of the cover relations, such that in every closed interval $[x,y]$ of $\\widehat{\\Pi_G^r}$ the following two conditions hold?",
+      "id": "global-labeling",
+      "lean_fragment": "    ∃ (Label : Type) (labelLT : Label → Label → Prop)\n        (label : P → P → Label),\n      let word : Chain → List Label := fun c =>\n        List.ofFn (fun i : Fin c.1 => label (c.2 i.castSucc) (c.2 i.succ))\n      let rising : Chain → Prop := fun c =>\n        ∀ i j : Fin c.1, i < j →\n          labelLT (label (c.2 i.castSucc) (c.2 i.succ))\n            (label (c.2 j.castSucc) (c.2 j.succ))\n      let lex : List Label → List Label → Prop := fun w z =>\n        (∃ tail : List Label, tail ≠ [] ∧ z = w ++ tail) ∨\n        (∃ (initial : List Label) (a b : Label) (tailW tailZ : List Label),\n          w = initial ++ (a :: tailW) ∧ z = initial ++ (b :: tailZ) ∧\n          labelLT a b)\n      (∀ a : Label, ¬ labelLT a a) ∧\n      (∀ a b c : Label, labelLT a b → labelLT b c → labelLT a c) ∧\n      (∀ x y : P, leP x y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. There is a unique maximal chain $c=(x=x_0\\lessdot x_1\\lessdot\\cdots\\lessdot x_\\ell=y)$ whose label word is strictly increasing, namely $\\lambda(x_0\\lessdot x_1)<\\cdots<\\lambda(x_{\\ell-1}\\lessdot x_\\ell)$.",
+      "id": "unique-rising-chain",
+      "lean_fragment": "    let Chain := Σ k : ℕ, Fin (k + 1) → P\n    let isChain : P → P → Chain → Prop := fun x y c =>\n      c.2 ⟨0, Nat.zero_lt_succ c.1⟩ = x ∧\n      c.2 ⟨c.1, Nat.lt_succ_self c.1⟩ = y ∧\n      (∀ i : Fin c.1, cover (c.2 i.castSucc) (c.2 i.succ))\n    ∃ (Label : Type) (labelLT : Label → Label → Prop)\n        (label : P → P → Label),\n      let word : Chain → List Label := fun c =>\n        List.ofFn (fun i : Fin c.1 => label (c.2 i.castSucc) (c.2 i.succ))\n      let rising : Chain → Prop := fun c =>\n        ∀ i j : Fin c.1, i < j →\n          labelLT (label (c.2 i.castSucc) (c.2 i.succ))\n            (label (c.2 j.castSucc) (c.2 j.succ))\n      let lex : List Label → List Label → Prop := fun w z =>\n        (∃ tail : List Label, tail ≠ [] ∧ z = w ++ tail) ∨\n        (∃ (initial : List Label) (a b : Label) (tailW tailZ : List Label),\n          w = initial ++ (a :: tailW) ∧ z = initial ++ (b :: tailZ) ∧\n          labelLT a b)\n      (∀ a : Label, ¬ labelLT a a) ∧\n      (∀ a b c : Label, labelLT a b → labelLT b c → labelLT a c) ∧\n      (∀ x y : P, leP x y →\n        ∃ c : Chain, isChain x y c ∧ rising c ∧\n          (∀ d : Chain, isChain x y d → rising d → d = c) ∧\n          (∀ d : Chain, isChain x y d → d ≠ c → lex (word c) (word d)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The label word of $c$ precedes the label word of every other maximal chain of $[x,y]$ in lexicographic order.",
+      "id": "lexicographic-first",
+      "lean_fragment": "      let word : Chain → List Label := fun c =>\n        List.ofFn (fun i : Fin c.1 => label (c.2 i.castSucc) (c.2 i.succ))\n      let rising : Chain → Prop := fun c =>\n        ∀ i j : Fin c.1, i < j →\n          labelLT (label (c.2 i.castSucc) (c.2 i.succ))\n            (label (c.2 j.castSucc) (c.2 j.succ))\n      let lex : List Label → List Label → Prop := fun w z =>\n        (∃ tail : List Label, tail ≠ [] ∧ z = w ++ tail) ∨\n        (∃ (initial : List Label) (a b : Label) (tailW tailZ : List Label),\n          w = initial ++ (a :: tailW) ∧ z = initial ++ (b :: tailZ) ∧\n          labelLT a b)\n      (∀ a : Label, ¬ labelLT a a) ∧\n      (∀ a b c : Label, labelLT a b → labelLT b c → labelLT a c) ∧\n      (∀ x y : P, leP x y →\n        ∃ c : Chain, isChain x y c ∧ rising c ∧\n          (∀ d : Chain, isChain x y d → rising d → d = c) ∧\n          (∀ d : Chain, isChain x y d → d ≠ c → lex (word c) (word d)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5e81604819ae47a157ad7a9bdf98a076476bf82",
+  "reading": {
+    "en": {
+      "contribution": "The target describes weights as finitely supported sequences of natural numbers. It encodes refinement with coordinatewise weight domination, adjoins a fresh greatest element, and asks for a unique strictly increasing maximal chain whose label word is lexicographically first in each closed interval.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs posed Question 6.14 of Weighted Bond Posets and a New Chromatic Symmetric Function. Their paper proves the connected chordal case in Theorem 6.12 and the interval result for unaugmented chordal posets in Corollary 6.13. The complete-graph result in Theorem 6.3 credits González D’León for the general color count and both authors for two colors.",
+      "motivation": "The paper constructs EL-labelings for connected chordal graphs. The question asks whether each augmented weighted bond poset of an arbitrary finite graph has a single edge labeling that works in every closed interval, including when countably many colors are available.",
+      "statement": "For every finite graph $G$ and every $r\\in\\mathbb{Z}_{>0}\\cup\\{\\infty\\}$, is the augmented weighted bond poset $\\widehat{\\Pi_G^r}=\\Pi_G^r\\cup\\{\\hat{1}\\}$ EL-shellable?\n\nEquivalently, does there always exist one edge labeling $\\lambda:E(\\widehat{\\Pi_G^r})\\to\\Lambda$ into a partially ordered set $\\Lambda$, where $E(\\widehat{\\Pi_G^r})$ consists of the cover relations, such that in every closed interval $[x,y]$ of $\\widehat{\\Pi_G^r}$ the following two conditions hold?\n\n1. There is a unique maximal chain $c=(x=x_0\\lessdot x_1\\lessdot\\cdots\\lessdot x_\\ell=y)$ whose label word is strictly increasing, namely $\\lambda(x_0\\lessdot x_1)<\\cdots<\\lambda(x_{\\ell-1}\\lessdot x_\\ell)$.\n2. The label word of $c$ precedes the label word of every other maximal chain of $[x,y]$ in lexicographic order.",
+      "title": "EL-shellability of augmented weighted bond posets"
+    },
+    "zh": {
+      "contribution": "形式陈述用有限支撑的自然数列表示权重，以划分细化和逐坐标的权重支配定义偏序，并添入一个新的最大元。对每个闭区间，要求存在唯一严格递增的极大链，且其标号字严格先于其他极大链的标号字。",
+      "credit": "Rafael S. González D’León 与 Michelle L. Wachs 在《Weighted Bond Posets and a New Chromatic Symmetric Function》第 46 页提出问题 6.14。原论文定理 6.12 覆盖连通弦图，推论 6.13 覆盖弦图的未加顶偏序集中的闭区间。定理 6.3 所引的完全图结果，一般色数归功于 González D’León，双色情形归功于两位作者。",
+      "motivation": "原论文给出了连通弦图的 EL 标号。本题询问任意有限图的加顶加权键偏序集是否都有一个同时适用于所有闭区间的边标号，涵盖可数无限种颜色。",
+      "statement": "对每个有限图 $G$ 以及每个 $r\\in\\mathbb{Z}_{>0}\\cup\\{\\infty\\}$，加顶的 $r$-加权键偏序集 $\\widehat{\\Pi_G^r}=\\Pi_G^r\\cup\\{\\hat{1}\\}$ 是否 EL-可壳化？\n\n等价地，是否总存在一个取值于某偏序集 $\\Lambda$ 的边标号 $\\lambda:E(\\widehat{\\Pi_G^r})\\to\\Lambda$，其中 $E(\\widehat{\\Pi_G^r})$ 为覆盖关系的集合，使得 $\\widehat{\\Pi_G^r}$ 的每个闭区间 $[x,y]$ 都满足以下两条条件？\n\n1. 存在唯一一条标号字严格递增的极大链 $c=(x=x_0\\lessdot x_1\\lessdot\\cdots\\lessdot x_\\ell=y)$，即 $\\lambda(x_0\\lessdot x_1)<\\cdots<\\lambda(x_{\\ell-1}\\lessdot x_\\ell)$。\n2. 按字典序，$c$ 的标号字严格先于该闭区间内任何其他极大链的标号字。",
+      "title": "加顶加权键偏序集的 EL-可壳化"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032405-DE88-EdgeLexicographicShellabilityOfAugmentedWeightedBondPosets",
+  "review_scope": {
+    "boundary_cases": "The empty graph has the empty partition and a separate top. In a singleton interval the edge word is empty. A one-letter word is also rising vacuously. Finite colors include one color, and infinitely many colors still give finite chain lengths.",
+    "correspondence": {
+      "conclusion": "For every graph and allowed color count there is a single edge labeling into a partial order with a unique rising maximal chain and strict lexicographic precedence throughout every closed interval.",
+      "correspondence": "The target uses a finite ordinal for the vertex set, a finitely supported function for each weight, an option for the added top, and finite saturated sequences for maximal chains.",
+      "definitions": "Sections 2, 5.1 and 6.1 specify connected blocks, weak compositions, weighted refinement, the adjoined top, covers and edge lexicographic shellability.",
+      "hypotheses": "The graph is finite and unrestricted by connectivity or chordality. The color count is a positive integer or infinity.",
+      "reviewer": "site-review-LoJRYrjuT-T9-EMER6ySVmgOsf0zusCoBa9uFWahdvg",
+      "scope": "The target is González D’León and Wachs Question 6.14, including intervals that end at the added top and the case of infinitely many colors.",
+      "source_statement": "Question 6.14 on page 46 of arXiv version one asks about EL-shellability of the augmented weighted bond poset for every finite graph and every positive finite or infinite color count."
+    },
+    "dependencies": "The formal target imports Mathlib. Source definitions are in Sections 2, 5.1 and 6.1, and the open question is on page 46.",
+    "domains": "The graph ranges over finite simple graphs up to vertex relabeling. The color counts are all positive integers together with countable infinity.",
+    "nonvacuity": "For any allowed graph and color count the singleton-block partition exists. The interval from this bottom partition to the fresh top is among the intervals requiring an increasing maximal chain.",
+    "preparer": "site-publication-f5e81604819ae47a157ad7a9bdf98a076476bf82",
+    "reviewer": "site-review-LoJRYrjuT-T9-EMER6ySVmgOsf0zusCoBa9uFWahdvg",
+    "source_sha256": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa",
+    "target_digest": "3171acf23ac433c94e8a594e851c422b5501e400608ad84bd5d442ea4bc5540d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Question 6.14, arXiv:2608.08692v1, page 46. Definitions in Sections 5.1 and 6.1.",
+    "path": "README.md",
+    "prior_credit": "Rafael S. González D’León and Michelle L. Wachs pose Question 6.14. Theorem 6.3 credits González D’León for complete-graph EL-labelings with general color count and both authors for the two-color case. Theorem 6.12 proves EL-shellability of augmented weighted bond posets of connected perfectly labeled chordal graphs. Corollary 6.13 proves EL-shellability of all closed intervals of the unaugmented weighted bond posets of chordal graphs.",
+    "revision": "f5e81604819ae47a157ad7a9bdf98a076476bf82",
+    "sha256": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa"
+  },
+  "source_digest": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa",
+  "sources": {
+    "README.md": {
+      "sha256": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (r : Option ℕ),\n    (∀ m : ℕ, r = some m → 0 < m) →\n    let WeightedPartition := {p : Finset (Finset (Fin n)) ×\n        (Finset (Fin n) → (ℕ →₀ ℕ)) //\n      (∀ v : Fin n, ∃! B : Finset (Fin n), B ∈ p.1 ∧ v ∈ B) ∧\n      (∀ B ∈ p.1,\n        B.Nonempty ∧ (G.induce (↑B : Set (Fin n))).Connected ∧\n        (p.2 B).sum (fun (_ : ℕ) (count : ℕ) => count) = B.card - 1 ∧\n        (∀ m : ℕ, r = some m → ∀ i : ℕ, m ≤ i → p.2 B i = 0)) ∧\n      (∀ B : Finset (Fin n), B ∉ p.1 → p.2 B = 0)}\n    let P := Option WeightedPartition\n    let leP : P → P → Prop := fun p q =>\n      match p, q with\n      | _, none => True\n      | none, some _ => False\n      | some p, some q =>\n        (∀ A ∈ p.val.1, ∃ B ∈ q.val.1, A ⊆ B) ∧\n        (∀ B ∈ q.val.1, ∀ i : ℕ,\n          Finset.sum (p.val.1.filter (fun A => A ⊆ B))\n            (fun A => p.val.2 A i) ≤ q.val.2 B i)\n    let ltP : P → P → Prop := fun p q => leP p q ∧ p ≠ q\n    let cover : P → P → Prop := fun p q =>\n      ltP p q ∧ ¬ (∃ z : P, ltP p z ∧ ltP z q)\n    let Chain := Σ k : ℕ, Fin (k + 1) → P\n    let isChain : P → P → Chain → Prop := fun x y c =>\n      c.2 ⟨0, Nat.zero_lt_succ c.1⟩ = x ∧\n      c.2 ⟨c.1, Nat.lt_succ_self c.1⟩ = y ∧\n      (∀ i : Fin c.1, cover (c.2 i.castSucc) (c.2 i.succ))\n    ∃ (Label : Type) (labelLT : Label → Label → Prop)\n        (label : P → P → Label),\n      let word : Chain → List Label := fun c =>\n        List.ofFn (fun i : Fin c.1 => label (c.2 i.castSucc) (c.2 i.succ))\n      let rising : Chain → Prop := fun c =>\n        ∀ i j : Fin c.1, i < j →\n          labelLT (label (c.2 i.castSucc) (c.2 i.succ))\n            (label (c.2 j.castSucc) (c.2 j.succ))\n      let lex : List Label → List Label → Prop := fun w z =>\n        (∃ tail : List Label, tail ≠ [] ∧ z = w ++ tail) ∨\n        (∃ (initial : List Label) (a b : Label) (tailW tailZ : List Label),\n          w = initial ++ (a :: tailW) ∧ z = initial ++ (b :: tailZ) ∧\n          labelLT a b)\n      (∀ a : Label, ¬ labelLT a a) ∧\n      (∀ a b c : Label, labelLT a b → labelLT b c → labelLT a c) ∧\n      (∀ x y : P, leP x y →\n        ∃ c : Chain, isChain x y c ∧ rising c ∧\n          (∀ d : Chain, isChain x y d → rising d → d = c) ∧\n          (∀ d : Chain, isChain x y d → d ≠ c → lex (word c) (word d)))\n",
+    "state": "preparing",
+    "target_digest": "3171acf23ac433c94e8a594e851c422b5501e400608ad84bd5d442ea4bc5540d"
+  },
+  "target_id": "proposition"
+}
