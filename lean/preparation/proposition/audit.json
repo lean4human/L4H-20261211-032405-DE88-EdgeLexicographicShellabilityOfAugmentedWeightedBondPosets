@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph may have no vertices or several components. The absent color option includes infinitely many colors.",
+      "clause": "graphs-and-colors",
+      "conclusion": "For each allowed graph and color count the proposition asks whether the augmented poset has an EL-labeling.",
+      "definitions": "Relabeling the finite vertex set by Fin n preserves induced connected subgraphs and all weighted partitions.",
+      "dependencies": "The graph and color domains use Mathlib simple graphs, finite ordinals, natural numbers and options.",
+      "hypotheses": "A finite color count must be strictly positive when the option contains a natural number.",
+      "nonvacuity": "Every finite graph can be paired with one color and with the infinite color option.",
+      "quantifiers": "Every finite graph and every allowed color count occurs before the existential choice of an edge labeling.",
+      "scope_and_credit": "ArXiv version one, Question 6.14, gives the graph and color quantifiers and attributes them to both paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block forces the zero sequence, and a one-color block has a unique permissible weight.",
+      "clause": "weak-compositions",
+      "conclusion": "The representation gives precisely the finite and infinite weak compositions of the required block weight.",
+      "definitions": "A natural-number finitely supported function gives the nonnegative weights after shifting positive indices to start at zero.",
+      "dependencies": "The finitely supported sum and vanishing conditions implement the zero-padded union in Section 5.1.",
+      "hypotheses": "The weight sum is the block size minus one. Finite-color weights are padded by zero after the last color.",
+      "nonvacuity": "Every nonempty block can concentrate all its required weight in the first color, which always exists.",
+      "quantifiers": "For each block and finite color count, coordinates outside its color range have zero weight.",
+      "scope_and_credit": "The weak compositions and their use as weights are the authors’ definitions on pages 28 and 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph gives the empty partition, and isolated vertices can occur as singleton blocks.",
+      "clause": "connected-weighted-partitions",
+      "conclusion": "The subtype represents the elements of the weighted bond poset before adjoining the top.",
+      "definitions": "The subtype gives a partition with one weak composition for each nonempty connected induced block.",
+      "dependencies": "The graph bond poset in Section 2 supplies the connected-block restriction used in Section 5.1.",
+      "hypotheses": "Each block induces a connected graph. Weights at sets outside the block family are fixed to zero.",
+      "nonvacuity": "The singleton-block partition with zero weights exists for every finite graph, including the empty graph.",
+      "quantifiers": "Each vertex belongs to a unique block. The block conditions apply to each member of the finite block set.",
+      "scope_and_credit": "The connected-block definition belongs to González D’León and Wachs on pages 30 and 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite-color coordinates outside the allowed range are zero, so their inequalities are tautological.",
+      "clause": "weighted-refinement",
+      "conclusion": "Comparability requires the sum of lower coordinate weights to be at most the upper coordinate weight.",
+      "definitions": "The summation runs over precisely the lower blocks contained in the given upper block.",
+      "dependencies": "Because its total is fixed, a weight difference is a weak composition exactly when it is coordinatewise nonnegative.",
+      "hypotheses": "The block conditions and refinement imply that the contained lower blocks partition the upper block.",
+      "nonvacuity": "The singleton-block partition of zero weights lies below every element, and each element is comparable to itself.",
+      "quantifiers": "Each lower block is included in an upper block. The inequality applies to every upper block and color.",
+      "scope_and_credit": "The comparison is the authors’ weighted refinement order on page 29 with the restriction on page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fresh top is added even if the original order has a greatest element, including the one-color case.",
+      "clause": "adjoined-top",
+      "conclusion": "The augmented order includes intervals ending at the fresh greatest element and preserves the order between existing partitions.",
+      "definitions": "The absent weighted partition gives a fresh greatest element. Covers are strict pairs with no intermediate element.",
+      "dependencies": "A strict step between weighted partitions decreases the block count, since equality of blocks forces equality of weights.",
+      "hypotheses": "The augmentation uses ordinary weighted refinement between all pairs of existing weighted partitions.",
+      "nonvacuity": "The bottom partition and new top are distinct even when the graph has no vertices.",
+      "quantifiers": "The added element is above every weighted partition and is comparable to itself for every graph and color count.",
+      "scope_and_credit": "Section 6.1 on page 39 defines this augmentation and extends EL-labeling to bounded posets with finite maximal chains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Restricting labels to the image of the cover set and adjoining a default label gives a carrier in the displayed Lean universe.",
+      "clause": "global-labeling",
+      "conclusion": "The same edge labeling has to meet the EL conditions in every closed interval of the augmented order.",
+      "definitions": "An irreflexive transitive relation is a strict partial order and its reflexive closure gives the label poset.",
+      "dependencies": "The cover relation comes from the augmented order. Label words follow the order of edges on the chain.",
+      "hypotheses": "The constraints use labels on cover pairs. A source labeling extends to all pairs by choosing a default isolated label.",
+      "nonvacuity": "The labeling is constrained on the interval from the bottom partition to the adjoined top.",
+      "quantifiers": "The label type, its order and the edge labeling are chosen once per graph and color count before all intervals.",
+      "scope_and_credit": "Section 6.1 on page 38 defines the partially ordered target of an edge labeling and the common interval conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-point interval has a zero-edge chain. Empty and one-letter words are strictly increasing vacuously.",
+      "clause": "unique-rising-chain",
+      "conclusion": "With a strict transitive relation, comparison of all earlier and later labels is equivalent to successive comparisons.",
+      "definitions": "The chain representation records both endpoints and requires each consecutive pair to be a cover.",
+      "dependencies": "A maximal chain in a closed interval is saturated and contains the endpoints. Its finite ordered enumeration is unique.",
+      "hypotheses": "All maximal chains have finite length by the block-count bound and the possible last step to the new top.",
+      "nonvacuity": "A covering interval supplies a one-edge chain. General intervals still require a rising chain to exist.",
+      "quantifiers": "For every comparable ordered pair of endpoints there is exactly one saturated chain with strictly increasing labels.",
+      "scope_and_credit": "The first EL condition on page 38 requires strictly increasing labels under the convention in Remark 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an interval with only one maximal chain, including equal endpoints, the comparisons to other chains are vacuous.",
+      "clause": "lexicographic-first",
+      "conclusion": "The word of the increasing chain strictly precedes the word of each other maximal chain.",
+      "definitions": "The word lists edge labels in chain order. Lexicographic precedence uses a proper prefix or strictly ordered labels after a common prefix.",
+      "dependencies": "The order on labels and the edge-label words provide the inputs for the lexicographic comparison.",
+      "hypotheses": "The comparison uses the chosen strict order and the increasing chain of that interval.",
+      "nonvacuity": "If distinct maximal chains share the whole label word, the required strict comparison fails.",
+      "quantifiers": "For every closed interval the rising chain is compared to every distinct maximal chain in the same interval.",
+      "scope_and_credit": "This is the second EL condition on page 38, including the bounded infinite setting described on page 39.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58f9353fa0d1a4fc825c7e586bf437234c1c4f5858e22c06a391be927eaac8de",
+  "repository": "lean4human/L4H-20261211-032405-DE88-EdgeLexicographicShellabilityOfAugmentedWeightedBondPosets",
+  "reviewer_operation": "site-review-LoJRYrjuT-T9-EMER6ySVmgOsf0zusCoBa9uFWahdvg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 6.14 in arXiv version one is the entire quantified existence question. Sections 2, 5.1 and 6.1 fix the graph domain, weak compositions, connected weighted partitions, weighted refinement, the fresh top and both EL conditions. The frozen proposition ranges over all allowed graphs and colors before choosing a labeling and then quantifies over every closed interval. Its finite saturated chains account for all maximal chains because strict steps decrease the block count up to a possible last step to the fresh top. Disconnected graphs, infinitely many colors and intervals ending at the top are included.",
+  "source_digest": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa",
+  "target_id": "proposition"
+}

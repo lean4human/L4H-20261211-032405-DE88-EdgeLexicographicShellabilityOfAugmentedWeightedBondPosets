@@ -24,6 +24,30 @@
           "value": "本题要求在弦图已证结果之外，对每个加顶加权键偏序集建立同时控制其所有闭区间的统一边标号，且涵盖可数无限颜色的情况。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has the empty partition and a separate top. In a singleton interval the edge word is empty. A one-letter word is also rising vacuously. Finite colors include one color, and infinitely many colors still give finite chain lengths.",
+        "correspondence": {
+          "conclusion": "For every graph and allowed color count there is a single edge labeling into a partial order with a unique rising maximal chain and strict lexicographic precedence throughout every closed interval.",
+          "correspondence": "The target uses a finite ordinal for the vertex set, a finitely supported function for each weight, an option for the added top, and finite saturated sequences for maximal chains.",
+          "definitions": "Sections 2, 5.1 and 6.1 specify connected blocks, weak compositions, weighted refinement, the adjoined top, covers and edge lexicographic shellability.",
+          "hypotheses": "The graph is finite and unrestricted by connectivity or chordality. The color count is a positive integer or infinity.",
+          "reviewer": "site-review-LoJRYrjuT-T9-EMER6ySVmgOsf0zusCoBa9uFWahdvg",
+          "scope": "The target is González D’León and Wachs Question 6.14, including intervals that end at the added top and the case of infinitely many colors.",
+          "source_statement": "Question 6.14 on page 46 of arXiv version one asks about EL-shellability of the augmented weighted bond poset for every finite graph and every positive finite or infinite color count."
+        },
+        "dependencies": "The formal target imports Mathlib. Source definitions are in Sections 2, 5.1 and 6.1, and the open question is on page 46.",
+        "domains": "The graph ranges over finite simple graphs up to vertex relabeling. The color counts are all positive integers together with countable infinity.",
+        "evidence": {
+          "audit_sha256": "82c5843845a570d478e7b3692a2969e1dfd172c9e3e278179512550dffc05588",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58f9353fa0d1a4fc825c7e586bf437234c1c4f5858e22c06a391be927eaac8de"
+        },
+        "nonvacuity": "For any allowed graph and color count the singleton-block partition exists. The interval from this bottom partition to the fresh top is among the intervals requiring an increasing maximal chain.",
+        "preparer": "site-publication-f5e81604819ae47a157ad7a9bdf98a076476bf82",
+        "reviewer": "site-review-LoJRYrjuT-T9-EMER6ySVmgOsf0zusCoBa9uFWahdvg",
+        "source_sha256": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa",
+        "target_digest": "3171acf23ac433c94e8a594e851c422b5501e400608ad84bd5d442ea4bc5540d"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "f5e81604819ae47a157ad7a9bdf98a076476bf82",
         "sha256": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3171acf23ac433c94e8a594e851c422b5501e400608ad84bd5d442ea4bc5540d"
     }
   }
