@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032405-DE88-EdgeLexicographicShellabilityOfAugmentedWeightedBondPosets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite graph $G$ and every $r\\in\\mathbb{Z}_{>0}\\cup\\{\\infty\\}$, is the augmented weighted bond poset $\\widehat{\\Pi_G^r}=\\Pi_G^r\\cup\\{\\hat{1}\\}$ EL-shellable?\n\nEquivalently, does there always exist one edge labeling $\\lambda:E(\\widehat{\\Pi_G^r})\\to\\Lambda$ into a partially ordered set $\\Lambda$, where $E(\\widehat{\\Pi_G^r})$ consists of the cover relations, such that in every closed interval $[x,y]$ of $\\widehat{\\Pi_G^r}$ the following two conditions hold?\n\n1. There is a unique maximal chain $c=(x=x_0\\lessdot x_1\\lessdot\\cdots\\lessdot x_\\ell=y)$ whose label word is strictly increasing, namely $\\lambda(x_0\\lessdot x_1)<\\cdots<\\lambda(x_{\\ell-1}\\lessdot x_\\ell)$.\n2. The label word of $c$ precedes the label word of every other maximal chain of $[x,y]$ in lexicographic order.",
+          "title": "EL-shellability of augmented weighted bond posets",
+          "value": "The question asks for a common edge labeling that controls all intervals of each augmented weighted bond poset beyond the chordal-graph results, including countably many available colors."
+        },
+        "zh": {
+          "statement": "对每个有限图 $G$ 以及每个 $r\\in\\mathbb{Z}_{>0}\\cup\\{\\infty\\}$，加顶的 $r$-加权键偏序集 $\\widehat{\\Pi_G^r}=\\Pi_G^r\\cup\\{\\hat{1}\\}$ 是否 EL-可壳化？\n\n等价地，是否总存在一个取值于某偏序集 $\\Lambda$ 的边标号 $\\lambda:E(\\widehat{\\Pi_G^r})\\to\\Lambda$，其中 $E(\\widehat{\\Pi_G^r})$ 为覆盖关系的集合，使得 $\\widehat{\\Pi_G^r}$ 的每个闭区间 $[x,y]$ 都满足以下两条条件？\n\n1. 存在唯一一条标号字严格递增的极大链 $c=(x=x_0\\lessdot x_1\\lessdot\\cdots\\lessdot x_\\ell=y)$，即 $\\lambda(x_0\\lessdot x_1)<\\cdots<\\lambda(x_{\\ell-1}\\lessdot x_\\ell)$。\n2. 按字典序，$c$ 的标号字严格先于该闭区间内任何其他极大链的标号字。",
+          "title": "加顶加权键偏序集的 EL-可壳化",
+          "value": "本题要求在弦图已证结果之外，对每个加顶加权键偏序集建立同时控制其所有闭区间的统一边标号，且涵盖可数无限颜色的情况。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Question 6.14, arXiv:2608.08692v1, page 46. Definitions in Sections 5.1 and 6.1.",
+        "path": "README.md",
+        "prior_credit": "Rafael S. González D’León and Michelle L. Wachs pose Question 6.14. Theorem 6.3 credits González D’León for complete-graph EL-labelings with general color count and both authors for the two-color case. Theorem 6.12 proves EL-shellability of augmented weighted bond posets of connected perfectly labeled chordal graphs. Corollary 6.13 proves EL-shellability of all closed intervals of the unaugmented weighted bond posets of chordal graphs.",
+        "revision": "f5e81604819ae47a157ad7a9bdf98a076476bf82",
+        "sha256": "f69307d83dfaea9b889f652e1cf6b238d8d207453720bcb8ba418dad5325f8fa"
+      },
+      "state": "preparing",
+      "target_digest": "3171acf23ac433c94e8a594e851c422b5501e400608ad84bd5d442ea4bc5540d"
+    }
+  }
 }
